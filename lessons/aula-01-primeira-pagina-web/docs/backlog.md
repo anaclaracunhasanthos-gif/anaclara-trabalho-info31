@@ -1,24 +1,24 @@
-# Backlog inicial
+# Backlog demonstrativo — Roda de Leitura
 
-> Este é um exemplo inicial. A equipe deve adaptar as histórias ao problema escolhido e manter a ordem de prioridade.
+> Conteúdo fictício para demonstrar priorização. A equipe deve adaptar as histórias ao problema escolhido.
 
-## P1 — Entender a proposta
+## P1 — Conhecer a roda de leitura
 
-**Como** visitante, **quero** compreender a proposta **para** saber qual problema o projeto pretende resolver.
+**Como** pessoa visitante, **quero** entender a proposta dos encontros **para** decidir se a atividade combina comigo.
 
-**Critério observável:** título e descrição aparecem sem erros na página.
+**Critério observável:** título e descrição da roda aparecem sem erros na página.
 
-## P2 — Registrar interesse
+## P2 — Demonstrar interesse
 
-**Como** visitante, **quero** marcar interesse **para** indicar que a proposta é relevante para mim.
+**Como** pessoa visitante, **quero** indicar interesse **para** sinalizar que gostaria de conhecer um encontro.
 
-**Critério observável:** o botão produz uma confirmação visível.
+**Critério observável:** o botão mostra uma confirmação local e informa que nenhum dado foi enviado.
 
-## P3 — Receber retorno da ação
+## P3 — Entender o retorno da ação
 
-**Como** visitante, **quero** visualizar uma mensagem **para** saber que meu clique foi reconhecido.
+**Como** pessoa visitante, **quero** receber uma resposta após o clique **para** saber que o protótipo reconheceu minha ação.
 
-**Critério observável:** o texto de status muda após o clique.
+**Critério observável:** o texto de status muda após o clique sem sugerir cadastro real.
 
 ## Ideias para depois
 

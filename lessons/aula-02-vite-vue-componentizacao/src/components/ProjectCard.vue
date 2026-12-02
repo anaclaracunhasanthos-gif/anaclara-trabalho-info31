@@ -1,9 +1,9 @@
 <template>
   <article class="project-card">
-    <p class="label">Desafio inicial</p>
-    <h2>Problema observado</h2>
-    <p>Como tornar as informações do projeto mais claras para a comunidade?</p>
-    <button type="button">Marcar interesse</button>
+    <p class="label">ENCONTRO DE LEITURA · EXEMPLO FICTÍCIO</p>
+    <h2>Clássicos em conversa</h2>
+    <p>Uma proposta de encontro para trocar impressões sobre livros escolhidos pelo grupo.</p>
+    <button type="button">Tenho interesse</button>
   </article>
 </template>
 
