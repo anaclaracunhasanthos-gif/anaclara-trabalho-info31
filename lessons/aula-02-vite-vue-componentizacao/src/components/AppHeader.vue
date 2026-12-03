@@ -1,8 +1,8 @@
 <template>
   <header class="app-header">
     <p class="eyebrow">PROJETO DEMONSTRATIVO · LEITURA</p>
-    <h1>Roda de Leitura</h1>
-    <p>Encontros fictícios para compartilhar impressões e descobrir livros em grupo.</p>
+    <h1>Leitura em Comunidade</h1>
+    <p>Uma proposta de encontros comunitários para compartilhar livros, ideias e histórias.</p>
   </header>
 </template>
 
