@@ -18,14 +18,14 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 // [02] CONFIGURAÇÕES — estes valores ficam no alto para serem encontrados.
 // MISSÃO 03: altere o título e observe o resultado nas duas telas.
-export const TITULO_APLICACAO = 'Memórias da comunidade';
+export const TITULO_APLICACAO = 'Memórias do IFMA';
 // MISSÃO 04: personalize a dica que aparece dentro do campo.
-export const DICA_CAMPO = 'Ex.: Roda de leitura';
+export const DICA_CAMPO = 'Ex.: Biblioteca escolar';
 // MISSÕES 05 e 06: teste os limites inferior e superior da validação.
 export const MINIMO_CARACTERES = 7;
 export const MAXIMO_CARACTERES = 30;
 // MISSÕES 07 a 10: personalize textos e uma cor compartilhada.
-export const TEXTO_BOTAO = 'Salvar memória';
+export const TEXTO_BOTAO = 'Salvar registro de memória';
 export const PREFIXO_ERRO = 'Título curto: digite no mínimo';
 export const MENSAGEM_SUCESSO = 'Registro validado nesta sessão.';
 export const COR_BOTAO = '#1f4f83';
