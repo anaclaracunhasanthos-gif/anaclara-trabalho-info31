@@ -1,0 +1,46 @@
+name: Validar laboratório Web Aula 05
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  laboratorio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: thalesvalente/teaching-web-development
+          ref: 409c8720f996d6e4c1350c1de6bb89fdb89b30a8
+          path: professor
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar ambiente do laboratório
+        working-directory: professor/lessons/aula-05-laboratorio-web-mobile
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Conferir código do aluno em laboratório local, sem envio real
+        working-directory: professor/lessons/aula-05-laboratorio-web-mobile
+        run: |
+          cp "$GITHUB_WORKSPACE/lessons/aula-05-laboratorio-web-mobile/shared/ProjetoUniversal.tsx" shared/ProjetoUniversal.tsx
+          cat > tests/aluno.spec.mjs <<'EOF'
+          import {test, expect} from '@playwright/test';
+          test('14 missões e 100 XP formativos', async ({page}) => {
+            test.setTimeout(120000);
+            await page.goto('/index.html');
+            await expect(page.locator('#compiler-status')).toContainText('Executado',{timeout:30000});
+            for (const id of ['map','quiz']) {
+              await page.locator('#mission-select').selectOption(id);
+              await page.locator('#quiz-bank input[name="'+id+'-q1"][value="a"]').check();
+              await page.locator('#quiz-bank input[name="'+id+'-q2"][value="b"]').check();
+              await page.locator('#guide-check').click();
+              await expect(page.locator('#guide-feedback')).toContainText('Aprovado');
+            }
+            await page.locator('#review-xp').click();
+            await expect(page.locator('#review-status')).toContainText('12/12 missões técnicas aprovadas',{timeout:60000});
+            await expect(page.locator('#xp-top')).toHaveText('100');
+          });
+          EOF
+          npx playwright test tests/aluno.spec.mjs --workers=1
