@@ -1,6 +1,6 @@
 <template>
   <footer class="app-footer">
-    <small>Protótipo didático fictício · Roda de Leitura · IFMA · 2026</small>
+    <small>Protótipo didático · Leitura em Comunidade · IFMA · 2026</small>
   </footer>
 </template>
 
