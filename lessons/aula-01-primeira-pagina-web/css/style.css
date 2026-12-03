@@ -17,13 +17,13 @@ body {
   width: min(100%, 560px);
   padding: 32px;
   background: #ffffff;
-  border-left: 8px solid #b45309;
+  border-left: 8px solid #166534;
   box-shadow: 0 18px 45px rgba(0, 48, 24, 0.12);
 }
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #92400e;
+  color: #166534;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -32,7 +32,7 @@ body {
 
 h1 {
   margin: 0;
-  color: #78350f;
+  color: #14532d;
 }
 
 .descricao {
@@ -51,14 +51,14 @@ button {
   color: #ffffff;
   font: inherit;
   font-weight: 700;
-  background: #92400e;
+  background: #166534;
   border: 0;
   border-radius: 4px;
   cursor: pointer;
 }
 
 button:hover {
-  background: #78350f;
+  background: #14532d;
 }
 
 button:focus-visible {
