@@ -1,12 +1,22 @@
+<script setup>
+import { ref } from 'vue'
+const props = defineProps({ titulo: {type:String,required:true}, descricao: {type:String,required:true} })
+const emit = defineEmits(['interesse'])
+const interessado = ref(false)
+function registrar() {
+  if (interessado.value) return
+  interessado.value = true
+  emit('interesse', props.titulo)
+}
+</script>
 <template>
   <article class="project-card">
     <p class="label">ENCONTRO DE LEITURA · EXEMPLO FICTÍCIO</p>
-    <h2>Histórias que aproximam</h2>
-    <p>Encontro demonstrativo para conversar sobre livros e valorizar histórias da comunidade.</p>
-    <button type="button">Tenho interesse</button>
+    <h2>{{ titulo }}</h2>
+    <p>{{ descricao }}</p>
+    <button type="button" :disabled="interessado" @click="registrar">{{ interessado ? 'Interesse registrado' : 'Tenho interesse' }}</button>
   </article>
 </template>
-
 <style scoped>
 .project-card {
   padding: 24px;
