@@ -1,8 +1,8 @@
 <template>
   <article class="project-card">
     <p class="label">ENCONTRO DE LEITURA · EXEMPLO FICTÍCIO</p>
-    <h2>Clássicos em conversa</h2>
-    <p>Uma proposta de encontro para trocar impressões sobre livros escolhidos pelo grupo.</p>
+    <h2>Histórias que aproximam</h2>
+    <p>Encontro demonstrativo para conversar sobre livros e valorizar histórias da comunidade.</p>
     <button type="button">Tenho interesse</button>
   </article>
 </template>
