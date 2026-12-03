@@ -32,3 +32,52 @@ test('missões 03 e 04: fluxo integrado', async ({page}) => {
   await cards.nth(1).click();await expect(q('interest-total')).toHaveText('2');await total(2);
   await page.reload();await total(0);await expect(q('interest-total')).toHaveText('0');
 });
+
+
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+test('aula 01: HTTP, recursos separados, DOM e console', async ({page}) => {
+  const root = new URL('../../aula-01-primeira-pagina-web/', import.meta.url);
+  const files = {
+    '/': ['index.html','text/html; charset=utf-8'],
+    '/css/style.css': ['css/style.css','text/css'],
+    '/js/app.js': ['js/app.js','text/javascript']
+  };
+  const server = createServer(async (req,res) => {
+    const entry = files[req.url];
+    if (!entry) {res.writeHead(req.url === '/favicon.ico' ? 204 : 404);res.end();return;}
+    try {
+      const body = await readFile(fileURLToPath(new URL(entry[0],root)));
+      res.writeHead(200,{'Content-Type':entry[1]});res.end(body);
+    } catch {res.writeHead(500);res.end();}
+  });
+  await new Promise((resolve,reject) => {server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  try {
+    const errors = [], responses = new Map();
+    page.on('pageerror',error => errors.push(error.message));
+    page.on('console',msg => {if(msg.type()==='error')errors.push(msg.text());});
+    page.on('response',response => responses.set(new URL(response.url()).pathname,response.status()));
+    const url = 'http://127.0.0.1:'+server.address().port;
+    await page.goto(url);
+    await expect(page.locator('h1')).toHaveText('Leitura em Comunidade');
+    await expect(page.locator('#status')).toHaveText('Próximo encontro em planejamento.');
+    for (const name of Object.keys(files)) expect(responses.get(name)).toBe(200);
+    await page.locator('#acao').click();
+    await expect(page.locator('#status')).toContainText('Obrigado pelo interesse');
+    expect(await readFile(fileURLToPath(new URL('index.html',root)),'utf8')).toContain('Próximo encontro em planejamento.');
+    expect(errors).toEqual([]);
+  } finally {await new Promise(resolve=>server.close(resolve));}
+});
+
+test('aula 02: componentes renderizados e console sem erros', async ({page}) => {
+  const errors = [];
+  page.on('pageerror',error => errors.push(error.message));
+  page.on('console',msg => {if(msg.type()==='error')errors.push(msg.text());});
+  await page.goto('http://127.0.0.1:5173/');
+  await expect(page.locator('header')).toBeVisible();
+  await expect(page.locator('.project-card')).toHaveCount(2);
+  await expect(page.locator('footer')).toBeVisible();
+  expect(errors).toEqual([]);
+});
