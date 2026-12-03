@@ -1,0 +1,10 @@
+{
+  "c0": true,
+  "e0": "Foram identificadas três barreiras: ausência de feedback visual ao toque, falta de informações de acessibilidade nos cartões e dificuldade para identificar o estado de seleção. As prioridades foram melhorar o feedback visual e a acessibilidade.",
+  "c1": true,
+  "e1": "A interface foi organizada utilizando componentes View, Image, StyleSheet e Flexbox, buscando melhorar a distribuição dos elementos e a legibilidade, sem alterar a regra de funcionamento do aplicativo. Os detalhes do layout precisam ser conferidos na interface.",
+  "c2": true,
+  "e2": "Foram adicionados feedback visual ao pressionar os cartões, propriedades de acessibilidade e indicação textual da memória selecionada, facilitando a compreensão e a interação com o aplicativo.",
+  "c3": true,
+  "e3": "Realizei pessoalmente um teste no aplicativo e identifiquei dificuldades relacionadas ao feedback visual e à acessibilidade. Após as melhorias, testei novamente e percebi que a interação ficou mais clara e fácil. O teste independente por outra dupla ainda não foi confirmado."
+}
