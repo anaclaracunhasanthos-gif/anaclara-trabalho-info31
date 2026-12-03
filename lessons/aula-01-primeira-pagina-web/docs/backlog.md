@@ -1,28 +1,16 @@
-# Backlog demonstrativo — Roda de Leitura
+# Backlog — Leitura em Comunidade
 
-> Conteúdo fictício para demonstrar priorização. A equipe deve adaptar as histórias ao problema escolhido.
+## P1 — Conhecer a iniciativa
+Como visitante, quero conhecer a proposta de leitura comunitária para decidir se tenho interesse em participar.
 
-## P1 — Conhecer a roda de leitura
+Critério: título e descrição identificam a proposta.
 
-**Como** pessoa visitante, **quero** entender a proposta dos encontros **para** decidir se a atividade combina comigo.
+## P2 — Manifestar interesse
+Como visitante, quero usar o botão de interesse para experimentar a interação.
 
-**Critério observável:** título e descrição da roda aparecem sem erros na página.
+Critério: o botão altera o texto de status sem enviar dados.
 
-## P2 — Demonstrar interesse
+## P3 — Receber confirmação
+Como visitante, quero uma confirmação clara e acessível para compreender o resultado do clique.
 
-**Como** pessoa visitante, **quero** indicar interesse **para** sinalizar que gostaria de conhecer um encontro.
-
-**Critério observável:** o botão mostra uma confirmação local e informa que nenhum dado foi enviado.
-
-## P3 — Entender o retorno da ação
-
-**Como** pessoa visitante, **quero** receber uma resposta após o clique **para** saber que o protótipo reconheceu minha ação.
-
-**Critério observável:** o texto de status muda após o clique sem sugerir cadastro real.
-
-## Ideias para depois
-
-- [ ] ________________________________________________________________
-- [ ] ________________________________________________________________
-- [ ] ________________________________________________________________
-
+Critério: a mensagem explica que a ação é uma demonstração e é anunciada por `aria-live`.
